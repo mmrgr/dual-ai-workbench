@@ -1,0 +1,19 @@
+{
+  "gemini": {
+    "composer": "rich-textarea [contenteditable=\"true\"], [role=\"textbox\"][contenteditable=\"true\"], input-area [contenteditable=\"true\"], main textarea, textarea[aria-label], div[contenteditable=\"true\"][aria-label]",
+    "model_root": "model-response, [data-message-author-role=\"model\"], [data-message-author-role=\"assistant\"], .model-response-text, message-content",
+    "response_content": ".model-response-text, message-content",
+    "report": "deep-research-report, [data-testid=\"research-report\"], immersive-panel .markdown, immersives-panel .markdown, canvas-panel .markdown, [role=\"complementary\"] [data-testid=\"document-content\"]",
+    "plan": "deep-research-plan, research-plan, [data-testid=\"research-plan\"]",
+    "download_links": "a[download], button[aria-label*=\"Download\" i], button[aria-label*=\"下载\" i], a[aria-label*=\"Download\" i], a[aria-label*=\"下载\" i]"
+  },
+  "chatgpt": {
+    "composer": "#prompt-textarea, div#prompt-textarea[contenteditable=\"true\"], [role=\"textbox\"][contenteditable=\"true\"], main textarea, textarea[data-id=\"root\"]",
+    "responses": "[data-message-author-role=\"assistant\"]:visible, [data-response-body]:visible",
+    "response_content": ".markdown, .prose, [data-markdown-text-style=\"assistant-message\"]",
+    "report": "[data-testid=\"research-report\"], [data-testid=\"deep-research-report\"], deep-research-report, [role=\"complementary\"] .markdown",
+    "download_links": "a[download], a[href*=\"sandbox:\"], a[href*=\"/backend-api/files/\"], button[aria-label*=\"Download\" i], button[aria-label*=\"下载\" i], a[aria-label*=\"Download\" i], a[aria-label*=\"下载\" i]",
+    "plus_button": "button[data-testid=\"composer-plus-btn\"]",
+    "floating_overlay": "[data-composer-overlay-floating-ui=\"true\"]"
+  }
+}

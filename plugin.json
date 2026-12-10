@@ -1,0 +1,12 @@
+{
+  "name": "dual-ai-workbench",
+  "displayName": "Dual AI Workbench (Gemini + GPT + Codex)",
+  "version": "0.2.0",
+  "description": "3-in-1 Antigravity workbench combining Gemini Web, ChatGPT Web (background Edge/Chrome CDP), and local Codex CLI with an interactive side-pane UI, structured comparison, workspace secret scanning, and user-governed execution controls.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the Dual AI Workbench side pane",
+    "Run workbench_compare on Gemini Web and ChatGPT Web for this topic",
+    "Have ChatGPT plan and Gemini critique this architecture, then ask before dispatching Codex"
+  ]
+}

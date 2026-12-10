@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "workbench": {
+      "command": "python",
+      "args": [
+        "${PLUGIN_ROOT}/server/workbench_mcp.py"
+      ],
+      "env": {
+        "DUAL_AI_CDP_PORT": "9335",
+        "DUAL_AI_HEADLESS": "false",
+        "DUAL_AI_STATE_DIR": "${PLUGIN_DATA}"
+      }
+    }
+  }
+}
