@@ -506,14 +506,16 @@ class ChatGPTDriver:
             await self._switch_custom(page, custom_gpt)
         elif new_chat:
             await self._new_chat(page)
-        effective_model = model if model is not None else self.prefs.get().get("chatgpt_model")
+        prefs = self.prefs.get()
+        effective_model = model if model is not None else prefs.get("chatgpt_model")
+        effective_thinking = thinking if thinking is not None else prefs.get("chatgpt_thinking")
         model_applied = await self._select_model(page, effective_model)
         search_applied = await self._set_composer_toggle(page, WEB_SEARCH, web_search, "search")
-        # Explicit thinking/pro model selection supersedes a conflicting thinking flag.
+        # Explicit thinking/pro model selection supersedes a conflicting thinking flag when thinking wasn't forced.
         if effective_model and effective_model.strip().casefold() in {"thinking", "pro", "o3"} and thinking is None:
             thinking_applied = None
         else:
-            thinking_applied = await self._set_composer_toggle(page, THINKING, thinking, "reason")
+            thinking_applied = await self._set_composer_toggle(page, THINKING, effective_thinking, "reason")
         return await self._chat(
             page,
             prompt,

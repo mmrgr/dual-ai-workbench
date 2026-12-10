@@ -385,8 +385,10 @@ class GeminiDriver:
             await self._switch_gem(page, gem)
         elif new_chat:
             await self._new_chat(page)
-        effective_model = model if model is not None else self.prefs.get().get("gemini_model")
-        applied, thinking = await self._select_model(page, effective_model, thinking_level)
+        prefs = self.prefs.get()
+        effective_model = model if model is not None else prefs.get("gemini_model")
+        effective_thinking = thinking_level if thinking_level is not None else prefs.get("gemini_thinking_level")
+        applied, thinking = await self._select_model(page, effective_model, effective_thinking)
         return await self._chat(
             page,
             prompt,

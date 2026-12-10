@@ -7,15 +7,9 @@ description: Use when the user wants Gemini Web, ChatGPT Web, and Codex CLI to c
 
 Orchestrate complementary strengths across ChatGPT Web, Gemini Web, and local Codex CLI while keeping the user in control at every milestone.
 
-## Workflow Phases
+## Plan, challenge, decide
 
-1. **Ground in Local Reality (when a repo/workspace is involved)**
-   - Run `codex_run(prompt=..., cwd=..., mode="read-only", effort="medium")` (or scan & redact context safely via `workbench_prepare_bundle`) to gather verified file paths, architecture constraints, and test baselines.
-2. **Draft Plan & Adversarial Cross-Critique**
-   - Send grounded constraints to ChatGPT Web (`chatgpt_chat(prompt=..., new_chat=True, model="Thinking")`) for structured planning, then run Gemini Web (`gemini_chat`) for independent adversarial critique (or use `workbench_compare` when evaluating competing architectures side by side).
-   - Summarize trade-offs and unresolved disagreements cleanly for the user to approve.
-3. **User Checkpoint (Respect `execution_control` & `codex_max_mode`)**
-   - Under `"guided"` mode (default), ask the user to confirm the final scope, target files, and test commands before invoking `codex_run` in write mode.
-4. **Scoped Execution & Verification (Codex CLI)**
-   - Dispatch `codex_run(prompt=..., cwd=..., mode="workspace-write", worktree=True, effort="high")` within user-approved bounds.
-   - Review `worktree_path`, changed files, and test output; leave the worktree intact for user inspection before merging.
+1. Use `workbench_collaborate(mode="plan_critique")`. ChatGPT drafts a structured plan (Thinking by default), Gemini critiques its failure modes and validation gaps, and ChatGPT revises the plan. For a two-round argument with cross-rebuttals, use `mode="debate"`.
+2. For a local project, set `ground_cwd` only when the user wants to share a read-only Codex repository summary with Gemini and ChatGPT. Otherwise keep local context out of the web workflow.
+3. In Guided mode, show the approval summary and ask for a decision in the side pane, or use `workbench_approve` after the user explicitly says approve or reject. Retry exactly the same request with the approved `approval_id`.
+4. Present the synthesis and open disagreements. If the user chooses to implement, call `codex_run(mode="workspace-write", worktree=True)` subject to `codex_max_mode` and a separate approval. Review changed files and test outputs; leave the worktree intact for inspection.

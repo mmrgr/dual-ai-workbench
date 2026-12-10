@@ -510,6 +510,19 @@ class CodexRunner:
         )
         return await self.task_status(task_id=job_id, wait_seconds=wait_seconds)
 
+    def find_job(self, task_id_or_thread_id: str) -> dict | None:
+        target = task_id_or_thread_id.strip()
+        if not target:
+            return None
+        jobs = self.store.all(provider="codex")
+        if target in jobs:
+            return jobs[target]
+        return max(
+            (job for job in jobs.values() if job.get("thread_id") == target),
+            key=lambda job: job.get("updated_at") or job.get("created_at") or "",
+            default=None,
+        )
+
     async def resume(
         self,
         task_id_or_thread_id: str,
@@ -521,28 +534,25 @@ class CodexRunner:
         """Resume a prior Codex task or thread_id, preserving any created worktree."""
         if not prompt.strip() or wait_seconds < 0:
             raise ValueError("Provide a non-empty prompt and non-negative wait_seconds.")
-        target = task_id_or_thread_id.strip()
-        parent = self.store.get(target)
+        parent = self.find_job(task_id_or_thread_id)
         if parent is None:
-            parent = next(
-                (j for j in self.store.list_recent(provider="codex", limit=200) if j.get("thread_id") == target),
-                None,
-            )
-        if parent is None:
-            raise ValueError(f"No prior Codex task or thread found for {target!r}.")
+            raise ValueError(f"No prior Codex task or thread found for {task_id_or_thread_id!r}.")
         thread_id = parent.get("thread_id")
         if not thread_id:
             raise ValueError("The prior Codex task has not emitted a resumable thread_id yet.")
 
-        worktree_path = parent.get("worktree_path")
-        cwd_str = worktree_path if (worktree_path and Path(worktree_path).is_dir()) else parent.get("cwd")
-        cwd_path = Path(cwd_str).expanduser().resolve()
-        if not cwd_path.is_dir():
-            raise ValueError(f"Working directory does not exist: {cwd_str!r}")
-
-        eff_mode = (mode or parent.get("mode") or "read-only").strip().lower()
+        eff_mode = (mode or parent.get("mode") or self.prefs.get().get("codex_default_mode") or "read-only").strip().lower()
         if eff_mode not in VALID_CODEX_MODES:
             raise ValueError(f"mode must be one of {sorted(VALID_CODEX_MODES)}")
+
+        worktree_path = parent.get("worktree_path")
+        worktree_exists = bool(worktree_path and Path(worktree_path).is_dir())
+        if worktree_path and not worktree_exists and eff_mode == "workspace-write":
+            raise ValueError(f"Recorded worktree no longer exists: {worktree_path!r}. Refusing to write in the original workspace.")
+        cwd_str = worktree_path if worktree_exists else parent.get("cwd")
+        if not cwd_str or not (cwd_path := Path(cwd_str).expanduser().resolve()).is_dir():
+            raise ValueError(f"Working directory does not exist: {cwd_str!r}")
+
         eff_effort = (effort or parent.get("effort") or "medium").strip().lower()
         if eff_effort not in VALID_CODEX_EFFORTS:
             raise ValueError(f"effort must be one of {sorted(VALID_CODEX_EFFORTS)}")

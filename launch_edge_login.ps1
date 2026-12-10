@@ -47,7 +47,7 @@ New-Item -ItemType Directory -Force -Path $ProfileDir | Out-Null
 
 $argsList = @(
     "--remote-debugging-port=$CdpPort",
-    "--user-data-dir=$ProfileDir",
+    "--user-data-dir=`"$ProfileDir`"",
     "--no-first-run",
     "--no-default-browser-check",
     "--disable-backgrounding-occluded-windows",
