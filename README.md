@@ -2,7 +2,7 @@
 
 # Dual AI Workbench (Gemini Web + ChatGPT Web + Codex CLI)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 
 **Dual AI Workbench** is a self-contained 3-in-1 [Antigravity](https://antigravity.google/) plugin built for power users who hold **both Google Gemini and OpenAI ChatGPT/Codex subscriptions**. It unifies **Gemini Web**, **ChatGPT Web**, and **local Codex CLI** behind one MCP server, a 4-tab interactive side-pane UI, and multi-AI collaboration skills—with silent background execution and strict user control over every high-impact step.
 
@@ -157,4 +157,4 @@ Most settings can be changed live in the side pane and persisted to `prefs.json`
 
 ## License
 
-Licensed under the [MIT License](LICENSE).
+The project’s original content is licensed under [MITNC-1.1 (MIT + No Capture)](LICENSE). It is source-available, not OSI-approved open source.

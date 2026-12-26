@@ -2,7 +2,7 @@
 
 # Dual AI Workbench（Gemini 网页版 + ChatGPT 网页版 + Codex CLI 三合一工作台）
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 
 **Dual AI Workbench** 是一款自包含的三合一 [Antigravity](https://antigravity.google/) 插件，专为**同时拥有 Google Gemini 订阅与 OpenAI ChatGPT/Codex 订阅**的用户设计。它将 **Gemini Web**、**ChatGPT Web** 与 **本地 Codex CLI** 整合在同一个 MCP 服务、4-Tab 交互式侧边栏工作台和跨端协同 Skills 之中，支持后台静默运行、多模型协作对比与严格的安全审批门控。
 
@@ -152,6 +152,6 @@ Antigravity 宿主与主 Agent
 
 ---
 
-## 开源协议
+## 许可
 
-本项目中已开源代码基于 [MIT License](LICENSE) 发布。
+本项目原创内容采用 [MITNC-1.1（MIT + No Capture）](LICENSE) 许可；它是源代码可见许可，不属于 OSI 定义的开源许可。
